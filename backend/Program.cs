@@ -25,7 +25,7 @@ b.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBeare
   } };
 });
 b.Services.AddAuthorization();
-b.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(Need("CORS_ORIGIN")).AllowAnyHeader().AllowAnyMethod()));
+b.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(Need("CORS_ORIGIN").Split(',', StringSplitOptions.TrimEntries)).AllowAnyHeader().AllowAnyMethod()));
 b.Services.AddRateLimiter(o => { o.RejectionStatusCode = 429; o.AddPolicy("login", c =>
   RateLimitPartition.GetFixedWindowLimiter(c.Connection.RemoteIpAddress?.ToString() ?? "?", _ => new() { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) })); });
 b.Services.AddEndpointsApiExplorer().AddSwaggerGen().AddProblemDetails();
