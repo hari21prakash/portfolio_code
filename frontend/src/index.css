@@ -160,3 +160,35 @@ html[data-theme="light"] #skills li:hover { color: #a8443f; }
 /* smooth scrolling with a slim scrollbar */
 html { scroll-behavior: smooth; }
 * { scrollbar-width: thin; scrollbar-color: #eaa39d99 transparent; }
+/* animated background, replaces the photo */
+body::before, body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  filter: none !important; transform: none; opacity: 1 !important;
+}
+body::before {
+  inset: -25%;
+  background:
+    radial-gradient(circle at 25% 30%, #eaa39d99, transparent 28%),
+    radial-gradient(circle at 75% 25%, #8b5cf666, transparent 26%),
+    radial-gradient(circle at 65% 75%, #14b8a666, transparent 28%),
+    radial-gradient(circle at 30% 75%, #f59e0b4d, transparent 24%) !important;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+body::after {
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, #eaa39dcc 0 6px, transparent 7px) 0 0 / 260px 300px,
+    radial-gradient(circle at 70% 60%, #8b5cf699 0 4px, transparent 5px) 0 0 / 190px 220px,
+    radial-gradient(circle at 40% 80%, #14b8a699 0 9px, transparent 10px) 0 0 / 420px 480px;
+  animation: bubbles 30s linear infinite;
+}
+@keyframes drift {
+  from { transform: translate(-8%, -6%) rotate(0deg) scale(1); }
+  to { transform: translate(8%, 6%) rotate(20deg) scale(1.15); }
+}
+@keyframes bubbles { to { background-position: 0 -1200px, 0 -880px, 0 -1440px; } }
+
+/* hide the pink strip when the profile is empty */
+#home:has(h1:empty) { display: none; }
+
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
