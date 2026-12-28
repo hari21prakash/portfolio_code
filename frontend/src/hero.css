@@ -1,0 +1,24 @@
+#cloud { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before, body::after { display: none !important; }
+html:not([data-theme="light"]) body { background: #000 !important; }
+
+body.hero nav[aria-label="Main"] a { padding: .35rem .8rem; border-radius: 99px; border: 1px solid #8884; font-size: .9rem; }
+
+body.hero header#home { display: grid !important; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto !important; column-gap: 3rem; align-content: center; align-items: start; justify-items: start; text-align: left; min-height: calc(100vh - 6rem); background: none; }
+body.hero header#home > * { grid-column: 1 !important; grid-row: auto !important; margin: 0 0 1rem; }
+body.hero header#home > img { width: 7rem; height: 7rem; object-fit: cover; object-position: top; border-radius: 50%; border: 2px solid #6366f1; }
+body.hero header#home h1 { white-space: normal; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; background: linear-gradient(90deg, #e0e7ff, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="light"] body.hero header#home h1 { background-image: linear-gradient(90deg, #1e1b4b, #6366f1); }
+body.hero header#home h1::before { content: "Hi, I'm "; }
+body.hero header#home h1 + p { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-actions .ghost { background: transparent !important; color: inherit !important; border: 1px solid #8886; }
+body.hero header#home > pre.hero-code { grid-column: 2 !important; grid-row: 1 / span 3 !important; align-self: center; width: 100%; padding: 1.25rem; border-radius: 1rem; border: 1px solid #6366f155; background: #070b18e6; color: #e2e8f0; font: .85rem/1.7 ui-monospace, Consolas, monospace; white-space: pre-wrap; box-shadow: 0 20px 60px #312e8166; transform: perspective(900px) rotateY(-7deg); transition: transform .4s; }
+body.hero header#home > pre.hero-code:hover { transform: none; }
+.hero-code i { color: #c084fc; font-style: normal; }
+.hero-code b { color: #4ade80; font-weight: 400; }
+
+@media (max-width: 899px) {
+  body.hero header#home { grid-template-columns: minmax(0, 1fr); }
+  body.hero header#home > pre.hero-code { grid-column: 1 !important; grid-row: auto !important; transform: none; }
+}
