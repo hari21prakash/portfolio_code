@@ -85,3 +85,8 @@ const setTheme = (theme: string) => {
 themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')
 setTheme(localStorage.getItem('theme') ?? 'dark')
 document.body.append(themeButton)
+const topButton = document.createElement('button')
+topButton.className = 'btn top-btn'
+topButton.textContent = '↑ Top'
+topButton.onclick = () => window.scrollTo({ top: 0, behavior: 'instant' })
+document.body.append(topButton)

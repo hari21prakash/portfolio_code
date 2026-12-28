@@ -192,3 +192,21 @@ body::after {
 #home:has(h1:empty) { display: none; }
 
 @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+/* cards, 4 in a row */
+main.mx-auto { max-width: 80rem; }
+:is(#about, #skills, #experience, #education, #certifications, #projects) {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: stretch;
+}
+:is(#about, #skills, #experience, #education, #certifications, #projects) > * { margin: 0 !important; }
+:is(#about, #skills, #experience, #education, #certifications, #projects) > h2 { grid-column: 1 / -1; }
+#projects > p:empty { display: none; }
+:is(#skills, #experience, #education, #certifications) > div {
+  border: 1px solid #ffffff22; border-radius: 1rem; padding: 1rem; background: #ffffff0d;
+}
+@media (max-width: 1023px) {
+  :is(#about, #skills, #experience, #education, #certifications, #projects) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  :is(#about, #skills, #experience, #education, #certifications, #projects) { grid-template-columns: 1fr; }
+}
+.top-btn { position: fixed; right: 1rem; bottom: 9rem; z-index: 30; }
