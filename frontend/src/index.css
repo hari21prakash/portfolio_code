@@ -154,3 +154,9 @@ html[data-theme="light"] section#skills:not(#home) {
 }
 html[data-theme="light"] section#contact:not(#home) { background: #f6d5d1; }
 html[data-theme="light"] #skills li:hover { color: #a8443f; }
+/* theme button above the Netlify badge */
+.theme-toggle { bottom: 5rem; }
+
+/* smooth scrolling with a slim scrollbar */
+html { scroll-behavior: smooth; }
+* { scrollbar-width: thin; scrollbar-color: #eaa39d99 transparent; }
